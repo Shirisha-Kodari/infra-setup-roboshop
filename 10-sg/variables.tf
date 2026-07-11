@@ -40,4 +40,4 @@ variable "rabbitmq_ports_vpn" { #vpn allow traffic from ssh port 22 to redis
     default = [22, 5672]
 }
 
-#if you mentioned tags in module so no need to again mentioned real infra
+# #if you mentioned tags in module so no need to again mentioned real infra

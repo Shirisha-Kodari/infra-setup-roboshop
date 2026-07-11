@@ -84,10 +84,12 @@ resource "aws_ssm_parameter" "payment_sg_id" {
   type  = "String"
   value = module.payment.sg_id
 }
- # who are created security groups that output means sg ids in ssm parameter 
 
-#  resource "aws_ssm_parameter" "sonarqube_sg_id" {
-#   name  = "/${var.project}/${var.environment}/payment_sg_id"
-#   type  = "String"
-#   value = module.sonarqube.sg_id
-# }
+
+#  who are created security groups that output means sg ids in ssm parameter 
+
+ resource "aws_ssm_parameter" "sonarqube_sg_id" {
+  name  = "/${var.project}/${var.environment}/sonarqube_sg_id"
+  type  = "String"
+  value = module.sonarqube.sg_id
+}

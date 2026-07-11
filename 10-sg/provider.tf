@@ -7,8 +7,9 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "sr-devops-state-dev1"
-    key    = "roboshop-dev-sg"
+    bucket = "sr-backend-state-dev"
+    key    = "roboshop-sg-key"
+    # key    = "roboshop-dev-sg"
     region = "us-east-1"
     encrypt      = true  
     use_lockfile = true 

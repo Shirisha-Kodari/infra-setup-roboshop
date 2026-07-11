@@ -1,7 +1,8 @@
+
+# SECURITY GROUP FOR FRONTEND :
 module "frontend" {
     #source = "../../terraform-aws-securitygroup"
     source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
-
 
 
     project = var.project
@@ -13,7 +14,7 @@ module "frontend" {
     vpc_id = local.vpc_id
 }
 
-
+# FRONT-END-ALB SECURITY GROUP 
 module "frontend_alb" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -25,7 +26,7 @@ module "frontend_alb" {
     vpc_id = local.vpc_id
 }
 
-
+# BASTION SECURITY-GROUP  
 module "bastion" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -38,6 +39,8 @@ module "bastion" {
     vpc_id = local.vpc_id
 }
 
+
+# BACKEND-ALB SECURITY GROUP 
 module "backend_alb" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -50,6 +53,7 @@ module "backend_alb" {
     vpc_id = local.vpc_id
 }
 
+# VPN SECURITY GROUP 
 module "vpn" {
     # source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -62,6 +66,8 @@ module "vpn" {
     vpc_id = local.vpc_id 
 }
 
+
+# SECURITY GROUP FOR MONGODB
 module "mongodb" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -74,7 +80,7 @@ module "mongodb" {
     vpc_id = local.vpc_id 
 }
 
-
+# SECURITY GROUP FOR REDIS 
 module "redis" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -87,6 +93,7 @@ module "redis" {
     vpc_id = local.vpc_id 
 }
 
+# SECURITY GROUP FOR MYSQL 
 module "mysql" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -100,6 +107,7 @@ module "mysql" {
 }
 
 
+# SECURITY GROUP FOR RABBITMQ 
 module "rabbitmq" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -112,7 +120,7 @@ module "rabbitmq" {
     vpc_id = local.vpc_id 
 }
 
-
+# SECURITY GROUP FOR CATALOGUE 
 module "catalogue" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -125,6 +133,7 @@ module "catalogue" {
     vpc_id = local.vpc_id 
 }
 
+# SECURITY GROUP FOR USER 
 module "user" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -137,6 +146,8 @@ module "user" {
     vpc_id = local.vpc_id
 }
 
+# SECURITY GROUP FOR CART 
+#-------------------------
 module "cart" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -149,6 +160,8 @@ module "cart" {
     vpc_id = local.vpc_id
 }
 
+# SECUIRTY GROUP FOR SHIPPING 
+#-------------------------------
 module "shipping" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -161,6 +174,8 @@ module "shipping" {
     vpc_id = local.vpc_id
 }
 
+# SECURITY GROUP FOR PAYMENT 
+#------------------------------
 module "payment" {
     #source = "../../terraform-aws-securitygroup"
   source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -172,7 +187,7 @@ module "payment" {
     sg_description = "for payment"
     vpc_id = local.vpc_id
  }
-
+# SECURITY GROUP FOR SONARQUBE 
 module "sonarqube" {
     #source = "../../terraform-aws-securitygroup"
     source = "git::https://github.com/Shirisha-Kodari/terraform-aws-securitygroup.git?ref=main"
@@ -185,7 +200,8 @@ module "sonarqube" {
 }
 
 
-#bastion accepting connections from my laptop 
+# #bastion accepting connections from my laptop 
+
 resource "aws_security_group_rule" "bastion_laptop" {
   type              = "ingress"
   from_port         = 22 #enable to ports for logging to bastion 
@@ -196,16 +212,19 @@ resource "aws_security_group_rule" "bastion_laptop" {
 }
 
 
-#backend alb accepting connections from my vpn host on port no 80
+# #backend alb accepting connections from my vpn host on port no 80
+
 resource "aws_security_group_rule" "backend_alb_vpn" {
   type              = "ingress"
   from_port         = 80
   to_port           = 80
   protocol          = "tcp" #if allows specific port
   source_security_group_id = module.vpn.sg_id #source = vpn sg_id ,traffic allows from vpn
-  security_group_id = module.backend_alb.sg_id #this sg for alb 
+  security_group_id = module.backend_alb.sg_id # which means this rule attched to backend-alb sg & create rule 
 }
-#backend alb accepting connections from my vpn host on port no 80
+
+# #backend alb accepting connections from my vpn host on port no 80
+
 resource "aws_security_group_rule" "backend_alb_bastion" {
   type              = "ingress"
   from_port         = 80
@@ -213,9 +232,9 @@ resource "aws_security_group_rule" "backend_alb_bastion" {
   protocol          = "tcp"
   source_security_group_id = module.bastion.sg_id
   security_group_id = module.backend_alb.sg_id
-}
+} 
 
-#VPN ports 22, 443, 1194 , 943--> VPN ports
+# #VPN ports 22, 443, 1194 , 943--> VPN ports
 
 resource "aws_security_group_rule" "vpn_ssh" {
   type              = "ingress"
@@ -316,8 +335,9 @@ resource "aws_security_group_rule" "redis_bastion" {
   security_group_id = module.redis.sg_id
 }
 
-resource "aws_security_group_rule" "redis_user" { #This Terraform code allows incoming TCP traffic
-                                             # on port 6379 (Redis) from the User application security group to the Redis             
+
+resource "aws_security_group_rule" "redis_user" {    #This Terraform code allows incoming TCP traffic
+                                                     # on port 6379 (Redis) from the User application security group to the Redis             
   type              = "ingress"
   from_port         = 6379
   to_port           = 6379
@@ -355,7 +375,8 @@ resource "aws_security_group_rule" "mysql_bastion" {
   source_security_group_id = module.bastion.sg_id
   security_group_id = module.mysql.sg_id
 }
-#This Terraform rule allows MySQL access (TCP 3306) from the Shipping application security group to the MySQL security group.
+
+# #This Terraform rule allows MySQL access (TCP 3306) from the Shipping application security group to the MySQL security group.
 resource "aws_security_group_rule" "mysql_shipping" {
   type              = "ingress"
   from_port         = 3306
@@ -396,7 +417,6 @@ resource "aws_security_group_rule" "rabbitmq_payment" {
 }
 
 
-#Catalogue
 resource "aws_security_group_rule" "catalogue_vpn_ssh" {
   type              = "ingress"
   from_port         = 22
@@ -433,7 +453,7 @@ resource "aws_security_group_rule" "catalogue_backend_alb" {
   security_group_id = module.catalogue.sg_id
 }
 
-#User
+# #User
 resource "aws_security_group_rule" "user_vpn_ssh" {
   type              = "ingress"
   from_port         = 22
@@ -471,7 +491,7 @@ resource "aws_security_group_rule" "user_backend_alb" {
   security_group_id = module.user.sg_id
 }
 
-#Cart
+# #Cart
 resource "aws_security_group_rule" "cart_vpn_ssh" { 
   type              = "ingress"
   from_port         = 22
@@ -508,7 +528,7 @@ resource "aws_security_group_rule" "cart_backend_alb" {
   security_group_id = module.cart.sg_id
 }
 
-#Shipping
+# #Shipping
 resource "aws_security_group_rule" "shipping_vpn_ssh" {
   type              = "ingress"
   from_port         = 22
@@ -546,7 +566,7 @@ resource "aws_security_group_rule" "shipping_backend_alb" {
   security_group_id = module.shipping.sg_id
 }
 
-#Payment
+# #Payment
 resource "aws_security_group_rule" "payment_vpn_ssh" {
   type              = "ingress"
   from_port         = 22
@@ -619,7 +639,27 @@ resource "aws_security_group_rule" "backend_alb_payment" {
   security_group_id = module.backend_alb.sg_id
 }
 
-#Frontend
+
+# resource "aws_security_group_rule" "backend_alb_cart" {
+#   type              = "ingress"
+#   from_port         = 80
+#   to_port           = 80
+#   protocol          = "tcp"
+#   source_security_group_id = module.cart.sg_id
+#   security_group_id = module.backend_alb.sg_id
+# }
+
+# SG-RULE BACKEDND ALLOWS THE FROM USER 
+resource "aws_security_group_rule" "backend_alb_user" {
+  type              = "ingress"
+  from_port         = 80
+  to_port           = 80
+  protocol          = "tcp"
+  source_security_group_id = module.user.sg_id
+  security_group_id = module.backend_alb.sg_id
+}
+
+# #Frontend
 resource "aws_security_group_rule" "frontend_vpn" {
   type              = "ingress"
   from_port         = 22
@@ -647,7 +687,7 @@ resource "aws_security_group_rule" "frontend_frontend_alb" {
   security_group_id = module.frontend.sg_id
 }
 
-#Frontend ALB
+# #Frontend ALB
 resource "aws_security_group_rule" "frontend_alb_http" {
   type              = "ingress"
   from_port         = 80
@@ -674,3 +714,4 @@ resource "aws_security_group_rule" "sonarqube_laptop" {
   cidr_blocks       = ["0.0.0.0/0"] 
   security_group_id = module.sonarqube.sg_id
 }
+

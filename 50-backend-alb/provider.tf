@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "sr-devops-state-dev1"
+    bucket = "sr-backend-state-dev"
     key    = "roboshop-dev-backend-alb"
     region = "us-east-1"
     encrypt      = true  

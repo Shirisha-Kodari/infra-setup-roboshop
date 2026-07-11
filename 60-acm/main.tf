@@ -24,6 +24,7 @@ resource "aws_route53_record" "daws84s" {
     }
   }
   
+
   allow_overwrite = true
   name            = each.value.name
   records         = [each.value.record]
@@ -32,9 +33,10 @@ resource "aws_route53_record" "daws84s" {
   zone_id         = var.zone_id
 }
 
-resource "aws_acm_certificate_validation" "daws84s" {
-  certificate_arn         = aws_acm_certificate.daws84s.arn
-  validation_record_fqdns = [for record in aws_route53_record.daws84s : record.fqdn]
+resource "aws_acm_certificate_validation" "daws84s" {   
+  certificate_arn         = aws_acm_certificate.daws84s.arn  
+  validation_record_fqdns = [for record in aws_route53_record.daws84s : record.fqdn] 
 }
 
-#ssl/tls added to frontend load balnacer https port:443 
+#ssl/tls added to frontend load balnacer https port:443  
+
