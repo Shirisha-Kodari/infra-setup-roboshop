@@ -1,10 +1,10 @@
 resource "aws_key_pair" "openvpn" {
-  key_name   = "kodar"
+  key_name   = "kodar" # make sure this key exits in aws 
   public_key = file("d:\\devops84s\\kodar.pub") #for mac use / , copy your path where your key kodar.pub
 }
 
 
-resource "aws_instance" "openvpn" {
+resource "aws_instance" "openvpn1" {
   ami           = local.ami_id
   instance_type = "t3.micro"
   vpc_security_group_ids = [local.vpn_sg_id]
@@ -14,7 +14,7 @@ resource "aws_instance" "openvpn" {
 
   tags = merge(
     local.common_tags,{
-        Name = "${var.project}-${var.environment}-openvpn"
+        Name = "${var.project}-${var.environment}-openvpn1"
     }
   )
 }
@@ -25,6 +25,6 @@ resource "aws_route53_record" "openvpn" {
   name    = "openvpn-${var.environment}.${var.zone_name}"
   type    = "A"
   ttl     = 1
-  records = [aws_instance.openvpn.public_ip]
+  records = [aws_instance.openvpn1.public_ip]
   allow_overwrite = true 
 }

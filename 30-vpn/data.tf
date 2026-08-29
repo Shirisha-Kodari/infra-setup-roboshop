@@ -1,10 +1,12 @@
 data "aws_ami" "openvpn" {
-    owners           = ["679593333241"] 
+    # owners           = ["679593333241"] 
+    owners           = ["444663524611"]
     most_recent      = true
 
     filter {
     name   = "name"
-    values = ["OpenVPN Access Server Community Image-fe8020db-*"]
+    # values = ["OpenVPN Access Server Community Image-fe8020db-*"]
+    values = ["OpenVPN Access Server Community Image"]
   }
 
   filter {
