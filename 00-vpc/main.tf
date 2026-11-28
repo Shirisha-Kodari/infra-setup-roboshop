@@ -1,6 +1,6 @@
 module "vpc" {
     # source = "../../terraform-aws-vpc"
-    source = "git::https://github.com/Shirisha-Kodari/terraform-aws-vpc.git?ref=main"
+    source = "git::https://github.com/Shirisha-Kodari/terraform-aws-vpc.git?ref=main" 
       
     project = var.project
     environment = var.environment
